@@ -1,7 +1,7 @@
-From a833117db545320cb6b48d7aedef8fd9dab1cf41 Mon Sep 17 00:00:00 2001
+From 58964e37c3005ed87458aede93828b9eab2c498f Mon Sep 17 00:00:00 2001
 From: Safia Abdalla <safia@safia.rocks>
 Date: Mon, 7 Dec 2026 18:10:14 -0800
-Subject: [PATCH 78/78] fix: preserve Bash preexec state across trailing prompt
+Subject: [PATCH 78/80] fix: preserve Bash preexec state across trailing prompt
  callbacks (#17098)
 
 Leaves out its changes to orchestration_event_streamer_tests.rs and server_api/ai_tests.rs, test refactors for code that isn't in this Warp base yet
@@ -13,7 +13,7 @@ Leaves out its changes to orchestration_event_streamer_tests.rs and server_api/a
  2 files changed, 23 insertions(+), 12 deletions(-)
 
 diff --git a/app/assets/bundled/bootstrap/bash.sh b/app/assets/bundled/bootstrap/bash.sh
-index 2556841..5bd2d4a 100644
+index 2556841a..5bd2d4ae 100644
 --- a/app/assets/bundled/bootstrap/bash.sh
 +++ b/app/assets/bundled/bootstrap/bash.sh
 @@ -259,24 +259,23 @@
@@ -53,7 +53,7 @@ index 2556841..5bd2d4a 100644
           this_command=$(
               export LC_ALL=C
 diff --git a/crates/integration/src/test/bootstrapping.rs b/crates/integration/src/test/bootstrapping.rs
-index 607a2a0..47e9608 100644
+index 607a2a06..47e96089 100644
 --- a/crates/integration/src/test/bootstrapping.rs
 +++ b/crates/integration/src/test/bootstrapping.rs
 @@ -397,6 +397,18 @@ PROMPT_COMMAND=('printf "\033]0;TEST_TAB_TITLE\a"' 'echo hello')
